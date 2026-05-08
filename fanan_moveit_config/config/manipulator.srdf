@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="manipulator_description">
+    <group name="arm">
+        <joint name="joint_1"/>
+        <joint name="joint_2"/>
+        <joint name="joint_3"/>
+        <joint name="joint_4"/>
+        <joint name="joint_5"/>
+        <joint name="joint_6"/>
+    </group>
+
+    <group name="gripper">
+        <joint name="pinoin_joint"/>
+    </group>
+
+    <group_state name="home" group="arm">
+        <joint name="joint_1" value="0"/>
+        <joint name="joint_2" value="0"/>
+        <joint name="joint_3" value="0"/>
+        <joint name="joint_4" value="0"/>
+        <joint name="joint_5" value="0"/>
+        <joint name="joint_6" value="0"/>
+    </group_state>
+
+    <group_state name="pose_1" group="arm">
+        <joint name="joint_1" value="-0.026"/>
+        <joint name="joint_2" value="0.1128"/>
+        <joint name="joint_3" value="-1.57"/>
+        <joint name="joint_4" value="0"/>
+        <joint name="joint_5" value="0"/>
+        <joint name="joint_6" value="0"/>
+    </group_state>
+
+    <group_state name="pick" group="arm">
+        <joint name="joint_1" value="0"/>
+        <joint name="joint_2" value="0"/>
+        <joint name="joint_3" value="0.2169"/>
+        <joint name="joint_4" value="0"/>
+        <joint name="joint_5" value="-1.4139"/>
+        <joint name="joint_6" value="0"/>
+    </group_state>
+
+    <group_state name="place" group="arm">
+        <joint name="joint_1" value="1.57"/>
+        <joint name="joint_2" value="0.5291"/>
+        <joint name="joint_3" value="0.3556"/>
+        <joint name="joint_4" value="-0.1301"/>
+        <joint name="joint_5" value="0.9281"/>
+        <joint name="joint_6" value="0.0781"/>
+    </group_state>
+
+    <group_state name="gripper_close" group="gripper">
+        <joint name="pinoin_joint" value="-0.0152"/>
+    </group_state>
+
+    <group_state name="gripper_open" group="gripper">
+        <joint name="pinoin_joint" value="0.004"/>
+    </group_state>
+
+    <end_effector name="gripper" parent_link="link_6" group="gripper" parent_group="arm"/>
+
+    <virtual_joint name="world_joint" type="fixed" parent_frame="world" child_link="base_link"/>
+
+    <disable_collisions link1="base_link" link2="link_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="link_2" reason="Never"/>
+    <disable_collisions link1="base_link" link2="link_3" reason="Never"/>
+    <disable_collisions link1="link_1" link2="link_2" reason="Adjacent"/>
+    <disable_collisions link1="link_1" link2="link_3" reason="Never"/>
+    <disable_collisions link1="link_2" link2="link_3" reason="Adjacent"/>
+    <disable_collisions link1="link_2" link2="pinoin_link" reason="Never"/>
+    <disable_collisions link1="link_2" link2="tip_left_link" reason="Never"/>
+    <disable_collisions link1="link_3" link2="link_4" reason="Adjacent"/>
+    <disable_collisions link1="link_3" link2="link_5" reason="Never"/>
+    <disable_collisions link1="link_3" link2="link_6" reason="Never"/>
+    <disable_collisions link1="link_3" link2="pinoin_link" reason="Never"/>
+    <disable_collisions link1="link_3" link2="tip_left_link" reason="Never"/>
+    <disable_collisions link1="link_3" link2="tip_right_link" reason="Never"/>
+    <disable_collisions link1="link_4" link2="link_5" reason="Adjacent"/>
+    <disable_collisions link1="link_4" link2="link_6" reason="Never"/>
+    <disable_collisions link1="link_4" link2="pinoin_link" reason="Never"/>
+    <disable_collisions link1="link_4" link2="tip_left_link" reason="Never"/>
+    <disable_collisions link1="link_4" link2="tip_right_link" reason="Never"/>
+    <disable_collisions link1="link_5" link2="link_6" reason="Adjacent"/>
+    <disable_collisions link1="link_5" link2="pinoin_link" reason="Never"/>
+    <disable_collisions link1="link_5" link2="tip_left_link" reason="Never"/>
+    <disable_collisions link1="link_5" link2="tip_right_link" reason="Never"/>
+    <disable_collisions link1="link_6" link2="pinoin_link" reason="Adjacent"/>
+    <disable_collisions link1="link_6" link2="tip_left_link" reason="Adjacent"/>
+    <disable_collisions link1="link_6" link2="tip_right_link" reason="Adjacent"/>
+    <disable_collisions link1="pinoin_link" link2="tip_left_link" reason="Default"/>
+    <disable_collisions link1="pinoin_link" link2="tip_right_link" reason="Default"/>
+</robot>

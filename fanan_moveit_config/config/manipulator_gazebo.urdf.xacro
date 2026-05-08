@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="manipulator_description">
+  <xacro:include filename="$(find manipulator_description)/urdf/elfanan.urdf.xacro" />
+</robot>

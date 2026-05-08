@@ -1,0 +1,368 @@
+<?xml version="1.0"?>
+<robot name="manipulator_description" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ========================================================= -->
+  <!--                       PROPERTIES                           -->
+  <!-- ========================================================= -->
+  <xacro:property name="pkg_name" value="manipulator_description"/>
+  <xacro:property name="mesh_path" value="package://${pkg_name}/meshes"/>
+
+  <!-- ========================================================= -->
+  <!--                       MATERIALS                            -->
+  <!-- ========================================================= -->
+    <material name="light_gray">
+    <color rgba="0.89412 0.89412 0.89412 1"/>
+    </material>
+
+    <material name="dark_gray">
+    <color rgba="0.62745 0.62745 0.62745 1"/>
+    </material>
+
+    <material name="blue">
+    <color rgba="0.0 0.3 1.0 1"/>
+    </material>
+
+  <!-- ========================================================= -->
+  <!--                         MACROS                             -->
+  <!-- ========================================================= -->
+
+  <!-- Inertial macro -->
+  <xacro:macro name="inertial_block" params="mass xyz ixx ixy ixz iyy iyz izz">
+    <inertial>
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${ixx}"
+        ixy="${ixy}"
+        ixz="${ixz}"
+        iyy="${iyy}"
+        iyz="${iyz}"
+        izz="${izz}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Mesh link macro -->
+  <xacro:macro name="mesh_link" params="name mesh_file material_name mass com_xyz ixx ixy ixz iyy iyz izz">
+    <link name="${name}">
+
+      <xacro:inertial_block
+        mass="${mass}"
+        xyz="${com_xyz}"
+        ixx="${ixx}"
+        ixy="${ixy}"
+        ixz="${ixz}"
+        iyy="${iyy}"
+        iyz="${iyz}"
+        izz="${izz}"/>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${mesh_path}/${mesh_file}"/>
+        </geometry>
+        <material name="${material_name}"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${mesh_path}/${mesh_file}"/>
+        </geometry>
+      </collision>
+
+    </link>
+  </xacro:macro>
+
+  <!-- ========================================================= -->
+  <!--                          LINKS                             -->
+  <!-- ========================================================= -->
+  <link name="world"/>
+
+
+  <xacro:mesh_link
+    name="base_link"
+    mesh_file="base_link.STL"
+    material_name="light_gray"
+    mass="0.5"
+    com_xyz="0.00038831 0.095272 -0.030967"
+    ixx="0.03007"
+    ixy="0.00031926"
+    ixz="-0.00087153"
+    iyy="0.013675"
+    iyz="0.0074917"
+    izz="0.019712"/>
+
+  <xacro:mesh_link
+    name="link_1"
+    mesh_file="link_1.STL"
+    material_name="light_gray"
+    mass="0.4"
+    com_xyz="0.019954 0.059762 0.023684"
+    ixx="0.024779"
+    ixy="-0.00514"
+    ixz="-0.0052503"
+    iyy="0.013675"
+    iyz="-0.0054597"
+    izz="0.025002"/>
+
+  <xacro:mesh_link
+    name="link_2"
+    mesh_file="link_2.STL"
+    material_name="light_gray"
+    mass="0.3"
+    com_xyz="0.018262 -0.01246 0.021726"
+    ixx="0.021699"
+    ixy="-0.0044892"
+    ixz="-0.0087636"
+    iyy="0.020762"
+    iyz="-0.0053426"
+    izz="0.020997"/>
+
+  <xacro:mesh_link
+    name="link_3"
+    mesh_file="link_3.STL"
+    material_name="light_gray"
+    mass="0.15"
+    com_xyz="0.041191 0.012429 0.030185"
+    ixx="7.6435E-10"
+    ixy="8.226E-11"
+    ixz="2.4924E-10"
+    iyy="5.8039E-10"
+    iyz="9.5191E-11"
+    izz="8.3738E-10"/>
+
+  <xacro:mesh_link
+    name="link_4"
+    mesh_file="link_4.STL"
+    material_name="light_gray"
+    mass="0.25"
+    com_xyz="-0.0016236 0.12537 -0.019954"
+    ixx="0.024898"
+    ixy="0.0051766"
+    ixz="-0.0069079"
+    iyy="0.017552"
+    iyz="0.0061411"
+    izz="0.021008"/>
+
+  <xacro:mesh_link
+    name="link_5"
+    mesh_file="link_5.STL"
+    material_name="light_gray"
+    mass="0.15"
+    com_xyz="0.029277 0.013755 0.033797"
+    ixx="9.0839E-11"
+    ixy="1.1545E-11"
+    ixz="2.7924E-11"
+    iyy="7.2232E-11"
+    iyz="1.336E-11"
+    izz="9.9021E-11"/>
+
+  <xacro:mesh_link
+    name="link_6"
+    mesh_file="link_6.STL"
+    material_name="light_gray"
+    mass="0.2"
+    com_xyz="-0.082032 -0.16196 -0.060553"
+    ixx="0.026269"
+    ixy="-0.0042681"
+    ixz="-0.0033438"
+    iyy="0.010085"
+    iyz="-0.0020732"
+    izz="0.027103"/>
+
+  <xacro:mesh_link
+    name="pinoin_link"
+    mesh_file="pinoin_link.STL"
+    material_name="dark_gray"
+    mass="0.05"
+    com_xyz="-1.1102E-16 -1.3444E-15 -0.0032879"
+    ixx="1.5627E-08"
+    ixy="-6.9495E-18"
+    ixz="-1.9009E-23"
+    iyy="1.5627E-08"
+    iyz="-6.2399E-23"
+    izz="2.551E-08"/>
+
+  <xacro:mesh_link
+    name="tip_right_link"
+    mesh_file="tip_right_link.STL"
+    material_name="blue"
+    mass="0.1"
+    com_xyz="0.061973 0.093221 0.1041"
+    ixx="0.023872"
+    ixy="-0.0081385"
+    ixz="-0.0023053"
+    iyy="0.012925"
+    iyz="0.0012137"
+    izz="0.02666"/>
+
+  <xacro:mesh_link
+    name="tip_left_link"
+    mesh_file="tip_left_link.STL"
+    material_name="blue"
+    mass="0.1"
+    com_xyz="0.11166 0.069705 0.070883"
+    ixx="0.023872"
+    ixy="-0.0081385"
+    ixz="-0.0023053"
+    iyy="0.012925"
+    iyz="0.0012137"
+    izz="0.02666"/>
+
+  <!-- ========================================================= -->
+  <!--                         JOINTS                             -->
+  <!-- ========================================================= -->
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="joint_1" type="revolute">
+    <origin xyz="0 0 0.03551" rpy="1.5708 0 2.4289"/>
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="5.0"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+
+  <joint name="joint_2" type="revolute">
+    <origin xyz="0 0.05847 0" rpy="-0.33971 0.050444 0.29209"/>
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <axis xyz="0.75663 0 -0.65385"/>
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="5.0"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+
+  <joint name="joint_3" type="revolute">
+    <origin xyz="0.032754 0.1167 0.037902" rpy="0.51306 0.11664 -0.43804"/>
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <axis xyz="0.75663 0 -0.65385"/>
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="5.0"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+
+  <joint name="joint_4" type="revolute">
+    <origin xyz="0.022992 0.0054785 0.0091256" rpy="1.3556 -1.1981 2.1365"/>
+    <parent link="link_3"/>
+    <child link="link_4"/>
+    <axis xyz="0.63437 0.24228 0.73408"/>
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="5.0"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+
+  <joint name="joint_5" type="revolute">
+    <origin xyz="0.086871 0.033179 0.10053" rpy="0.041645 0.00074951 -0.035986"/>
+    <parent link="link_4"/>
+    <child link="link_5"/>
+    <axis xyz="0.75663 0 -0.65385"/>
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="5.0"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+
+  <joint name="joint_6" type="revolute">
+    <origin xyz="0.012338 0.0061937 0.016489" rpy="1.4565 -1.173 2.1733"/>
+    <parent link="link_5"/>
+    <child link="link_6"/>
+    <axis xyz="0.62403 0.29856 0.72212"/>
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="5.0"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+
+  <joint name="pinoin_joint" type="revolute">
+    <origin xyz="0.059252 0.028349 0.068566" rpy="-2.4291 0.30362 1.6839"/>
+    <parent link="link_6"/>
+    <child link="pinoin_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.02" upper="0.02" effort="20" velocity="0.5"/>
+  </joint>
+
+  <joint name="tip_right_joint" type="prismatic">
+    <origin xyz="-0.13378 -0.246 -0.17728" rpy="0.21379 0.072032 0.2446"/>
+    <parent link="link_6"/>
+    <child link="tip_right_link"/>
+    <axis xyz="0.77292 -0.37163 -0.51428"/>
+    <limit lower="-0.02" upper="0.02" effort="30" velocity="1.0"/>
+    <mimic joint="pinoin_joint" multiplier="-1.0" offset="0.0"/>
+  </joint>
+
+  <joint name="tip_left_joint" type="prismatic">
+    <origin xyz="-0.1831 -0.24189 -0.13636" rpy="0.21379 0.072032 0.2446"/>
+    <parent link="link_6"/>
+    <child link="tip_left_link"/>
+    <axis xyz="0.77292 -0.37163 -0.51428"/>
+    <limit lower="-0.02" upper="0.02" effort="30" velocity="1.0"/>
+    <mimic joint="pinoin_joint" multiplier="1.0" offset="0.0"/>
+  </joint>
+
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+
+    <joint name="joint_1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint_2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint_3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint_4">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint_5">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint_6">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="pinoin_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="tip_right_joint">
+      <param name="mimic">pinoin_joint</param>
+      <param name="multiplier">-1.0</param>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="tip_left_joint">
+      <param name="mimic">pinoin_joint</param>
+      <param name="multiplier">1.0</param>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+    <parameters>$(find fanan_moveit_config)/config/ros2_controllers.yaml</parameters>      <param name="position_proportional_gain">15.0</param>
+    </plugin>
+  </gazebo>
+</robot>

@@ -1,0 +1,382 @@
+إنت مش عايز بس “تشغّلها”، إنت عايز تفهم MoveIt2 من الأول.
+وده أحسن قرار، لأن لو حفظت خطوات من غير فهم هتتوه أول ما يظهر error.
+
+هديك الطريق الصح بشكل بسيط جدًا.
+
+MoveIt2 هو بيعمل إيه أصلًا؟
+
+ببساطة، MoveIt2 هو السيستم اللي يخليك تقول للروبوت:
+
+روح للنقطة دي
+
+حرّك الإند إفكتور هنا
+
+خطط مسار من غير collisions
+
+نفّذ الحركة
+
+يعني هو مسؤول عن:
+
+kinematics
+
+motion planning
+
+collision checking
+
+trajectory execution
+
+عشان تفهمه، لازم تقسّمه 5 أجزاء
+1) Robot Description
+
+وده يعني:
+
+URDF / Xacro
+
+links
+
+joints
+
+axes
+
+limits
+
+inertias
+
+وده الجزء اللي إنت اشتغلت عليه بالفعل.
+
+2) Semantics
+
+وده SRDF
+وده بيقول لـ MoveIt:
+
+إيه الجوينتات اللي تبع الذراع
+
+إيه الجوينتات اللي تبع الجرايبر
+
+إيه الـ end effector
+
+إيه الـ virtual joint
+
+إيه الـ named poses
+
+يعني URDF يقول: “الروبوت مكوّن من إيه”
+وSRDF يقول: “هنفكر فيه إزاي”
+
+3) Kinematics
+
+وده يجاوب على سؤال:
+
+لو أنا عايز الـ end effector يبقى هنا، يبقى كل joint تبقى قيمته كام؟
+
+وده اسمه IK.
+
+4) Planning
+
+وده يجاوب على سؤال:
+
+أروح من الوضع الحالي للوضع المطلوب إزاي من غير ما أخبط في نفسي؟
+
+وده بيستخدم planners زي:
+
+RRTConnect
+
+OMPL
+
+5) Execution
+
+وده الجزء اللي يبعث الحركة للروبوت الحقيقي أو Gazebo عن طريق:
+
+ros2_control
+
+FollowJointTrajectory
+
+الترتيب الصح للتعلّم
+
+ما تبدأش من “Plan failed”
+ابدأ بالترتيب ده:
+
+المرحلة 1: افهم الفكرة
+
+لازم تعرف 4 كلمات كويس:
+
+Joint space
+
+Pose
+
+Forward kinematics
+
+Inverse kinematics
+
+بسرعة:
+
+Joint space = قيم الجوينتات
+
+Pose = مكان واتجاه الإند إفكتور
+
+FK = لو عرفت الجوينتات، تجيب البوز
+
+IK = لو عرفت البوز، تجيب الجوينتات
+
+وده أساس MoveIt كله.
+
+المرحلة 2: افهم الـ pipeline
+
+MoveIt شغله تقريبًا كده:
+
+ياخد robot model
+
+يعرف planning group
+
+ياخد start state
+
+ياخد goal state أو pose
+
+يعمل IK لو الهدف pose
+
+يعمل collision checking
+
+يطلع trajectory
+
+يبعتها للكنترولر
+
+المرحلة 3: افهم RViz اللي قدامك
+
+في MotionPlanning plugin:
+
+Planning Group
+يعني أي جزء من الروبوت هخطط له
+
+Start State
+الوضع الحالي
+
+Goal State
+الوضع المطلوب
+
+Plan
+يحسب مسار
+
+Execute
+ينفّذ المسار
+
+Joints tab
+تغيّر قيم الجوينتات يدويًا
+
+Interact marker
+تحرّك الإند إفكتور كبوز بدل الجوينتات
+
+أنصحك تبدأ من الجوينتات الأول
+
+بدل ما تبدأ بالـ end effector وIK من أول يوم، ابدأ بـ:
+
+في RViz:
+
+افتح Joints
+
+حرّك joint_1
+
+حرّك joint_2
+
+حرّك joint_3
+
+اضغط Plan
+
+ليه؟
+لأن ده بيخليك تتعلم:
+
+start state
+
+goal state
+
+planning in joint space
+
+وده أسهل بكتير من pose planning.
+
+بعد كده انتقل للـ pose planning
+
+لما تفهم joint planning، روح لـ:
+
+Interact marker
+
+حرّك الإند إفكتور
+
+اضغط Plan
+
+هنا هتبدأ تفهم:
+
+IK
+
+pose targets
+
+reachability
+
+orientation constraints
+
+أهم حاجة تعرفها دلوقتي
+
+لما MoveIt يقول Failed فده غالبًا بسبب واحد من دول:
+
+الهدف خارج reach
+
+IK فشل
+
+الهدف بيعمل collision
+
+مفيش current state صح
+
+الكنترولر مش متوصل
+
+planning group غلط
+
+فأنت لازم تتعلم تشخّص failure، مش بس تحفظ خطوات.
+
+خطة تعلم عملية جدًا ليك
+
+اعملها بالترتيب ده:
+
+اليوم 1
+
+افهم:
+
+links / joints
+
+URDF / SRDF
+
+الفرق بينهم
+
+اليوم 2
+
+افهم:
+
+FK
+
+IK
+
+joint space vs Cartesian space
+
+اليوم 3
+
+اشتغل داخل RViz على:
+
+Joints tab
+
+Plan
+
+Plan & Execute
+
+اليوم 4
+
+اشتغل على:
+
+end effector marker
+
+pose goals
+
+ليه بعض الأهداف تنفع وبعضها لا
+
+اليوم 5
+
+افهم:
+
+move_group
+
+planning scene
+
+collision objects
+
+اليوم 6
+
+اربط MoveIt مع:
+
+ros2_control
+
+arm_controller
+
+اليوم 7
+
+اربطه مع:
+
+Gazebo execution
+
+مصادر تتعلم منها من البداية
+
+ابدأ بالترتيب ده:
+
+1) افهم MoveIt concepts
+
+اقرأ:
+
+Motion Planning
+
+Planning Scene
+
+Kinematics
+
+Move Group Interface
+
+من الدوكيومنتيشن الرسمية.
+
+2) افهم ROS2 + robot_state_publisher + TF
+
+لأن من غير TF مش هتفهم MoveIt كويس.
+
+3) بعد كده tutorials
+
+مش بهدف الحفظ، لكن بهدف:
+
+أشوف الفكرة
+
+أفهم الـ architecture
+
+أطبّق على روبوتي
+
+بالنسبة لك الآن: تعمل إيه عمليًا؟
+
+دلوقتي ما تفتحش ألف tutorial مرة واحدة.
+
+اعمل فقط الآتي:
+
+شغّل manipulator_moveit_config
+
+افتح MotionPlanning
+
+روح لـ Joints
+
+غيّر joint أو اتنين
+
+اضغط Plan
+
+راقب:
+
+هل نجح؟
+
+هل ظهر trajectory؟
+
+هل التنفيذ اشتغل؟
+
+ده هيكون أول درس عملي حقيقي ليك في MoveIt.
+
+أهم mindset
+
+ما تفكرش:
+
+“إزاي أخليه يشتغل بسرعة؟”
+
+فكر:
+
+“أنا دلوقتي في أي طبقة من السيستم؟”
+
+يعني:
+
+URDF؟
+
+TF؟
+
+IK؟
+
+Planning؟
+
+Controller؟
+
+Execution؟
+
+لأن ده اللي بيفرق واحد حافظ عن واحد فاهم.

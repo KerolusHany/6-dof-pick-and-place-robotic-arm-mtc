@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="manipulator_description">
+
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import robot model -->
+    <xacro:include filename="$(find manipulator_description)/urdf/elfnan.urdf" />
+
+    <!-- Import ros2_control -->
+    <xacro:include filename="$(find fanan_moveit_config)/config/manipulator_description.ros2_control.xacro" />
+
+    <!-- Apply control -->
+    <xacro:manipulator_description_ros2_control 
+        name="FakeSystem" 
+        initial_positions_file="$(arg initial_positions_file)"/>
+
+</robot>
